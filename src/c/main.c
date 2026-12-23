@@ -1,6 +1,7 @@
 #include <pebble.h>
 #include "sprites.h"
 #include "glance.h"
+#include "player.h"
 
 // ---------------------------------------------------------------------------
 // Pebble Peaks — vertical climber for Pebble Time 2 (emery)
@@ -657,10 +658,10 @@ static bool sfx_enabled(void) {
 }
 
 static void sfx_play(const SpeakerNote *n, uint32_t c) {
-  if (sfx_enabled()) speaker_play_notes(n, c, sv(SFX_VOL));
+  if (sfx_enabled()) player_notes(n, c, sv(SFX_VOL), sv(SFX_VOL), 2);
 }
 static void sfx_tracks(const SpeakerTrack *t, uint32_t c) {
-  if (sfx_enabled()) speaker_play_tracks(t, c, sv(SFX_VOL));
+  if (sfx_enabled()) player_play(t, c, sv(SFX_VOL), sv(SFX_VOL), 2);
 }
 
 #define SFX(name, notes) static void name(void) { sfx_play(notes, SFX_N(notes)); }
@@ -2333,6 +2334,13 @@ static void layer_update(Layer *layer, GContext *ctx) {
   }
 }
 
+// Drawing takes long: the sound must not run dry meanwhile.
+static void layer_paint(Layer *layer, GContext *ctx) {
+  player_poll();
+  layer_update(layer, ctx);
+  player_poll();
+}
+
 // ---------------------------------------------------------------------------
 // Input — UP jumps up-left, DOWN jumps up-right, SELECT throws the rope.
 // ---------------------------------------------------------------------------
@@ -2574,7 +2582,7 @@ static void window_load(Window *window) {
   Layer *root = window_get_root_layer(window);
   s_bounds = layer_get_bounds(root);
   s_layer = layer_create(s_bounds);
-  layer_set_update_proc(s_layer, layer_update);
+  layer_set_update_proc(s_layer, layer_paint);
   layer_add_child(root, s_layer);
 }
 
@@ -2612,6 +2620,7 @@ static void glance_update(void) {
 }
 
 static void deinit(void) {
+  player_end();
   stop_timer();
   backlight_stop_timer();
   light_enable(false);  // back to the watch's own auto-dim

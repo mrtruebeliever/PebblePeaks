@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- The sounds no longer click: the game now makes them itself instead of leaving the notes to the watch.
+- A new sound is no longer left out while another one is playing.
+
 ## 1.2.0
 
 - Your highest climb is shown under the name in the app menu.
