@@ -1599,7 +1599,7 @@ static const BgPalette BG_PALETTES[5] = {
 };
 #undef C
 
-static const int16_t SKY_BAND_Y[6] = { 0, 50, 95, 135, 170, 228 };
+static const int16_t SKY_BAND_Y[6] = { 0, 50, 95, 135, 170, PBL_IF_ROUND_ELSE(260, 228) };
 
 static const BgPalette *bg_palette(int32_t height_m) {
   int idx = height_m < 200 ? 0 : height_m < 400 ? 1 : height_m < 600 ? 2 : height_m < 800 ? 3 : 4;
@@ -1611,7 +1611,7 @@ static GColor argb(uint8_t c) { return (GColor){ .argb = c }; }
 // Ridge heights per screen column, worked out once: each range is a row of
 // 45-degree peaks, a column's height the tallest peak over it, and its flank
 // lit when it faces the sun (to the right).
-#define BG_W 200
+#define BG_W PBL_IF_ROUND_ELSE(260, 200)
 static uint8_t s_far_h[BG_W], s_near_h[BG_W];
 static uint8_t s_far_lit[BG_W / 8 + 1], s_near_lit[BG_W / 8 + 1];
 
@@ -2571,6 +2571,7 @@ static void click_config(void *ctx) {
 // ---------------------------------------------------------------------------
 
 static void focus_handler(bool in_focus) {
+  if (in_focus) s_light_rgb = 0xFFFFFFFF;        // the notification may have changed the light: send it again
   if (!in_focus && s_state == ST_PLAYING) {
     s_state = ST_PAUSED;
     stop_timer();

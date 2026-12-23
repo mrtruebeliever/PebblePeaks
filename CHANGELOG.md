@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2
+
+- The mountains and the sky fill the whole screen of the Pebble Round 2.
+- The colour of the backlight comes back after a notification.
+
 ## 1.2.1
 
 - The sounds no longer click: the game now makes them itself instead of leaving the notes to the watch.
