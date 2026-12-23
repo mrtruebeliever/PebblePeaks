@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Your highest climb is shown under the name in the app menu.
+
 ## 1.1.0
 
 - **Pebble Round 2 (gabbro):** builds for the round screen. The climb keeps to a

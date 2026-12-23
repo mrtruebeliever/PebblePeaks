@@ -41,6 +41,7 @@ FEATURES
 • Available in English, Nederlands, Français, Deutsch and Español, following
   your watch's system language automatically.
 • Your gems, upgrades and record are saved on the watch itself.
+• Your highest climb is shown under the name in the app menu.
 
 **Category:** Games
 **Icons:** store/icon-80.png, store/icon-144.png

@@ -1,5 +1,6 @@
 #include <pebble.h>
 #include "sprites.h"
+#include "glance.h"
 
 // ---------------------------------------------------------------------------
 // Pebble Peaks — vertical climber for Pebble Time 2 (emery)
@@ -2603,12 +2604,20 @@ static void init(void) {
   window_stack_push(s_window, true);
 }
 
+// The line under the name in the app menu.
+static void glance_update(void) {
+  char b[40] = "";
+  if (s_alltime_best_m > 0) snprintf(b, sizeof(b), S(S_RECORD), (long)s_alltime_best_m);
+  glance_set(b);
+}
+
 static void deinit(void) {
   stop_timer();
   backlight_stop_timer();
   light_enable(false);  // back to the watch's own auto-dim
   if (s_state == ST_PLAYING || s_state == ST_PAUSED) finish_run();
   save_progress();
+  glance_update();
   app_focus_service_unsubscribe();
   window_destroy(s_window);
 }
